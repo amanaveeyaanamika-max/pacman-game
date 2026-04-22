@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pac-Man</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <span>Score: <span id="score">0</span></span>
+    <span>Level: <span id="level">1</span></span>
+    <span>Lives: <span id="lives">❤❤❤</span></span>
+  </div>
+  <canvas id="canvas"></canvas>
+  <div id="overlay" class="hidden">
+    <div id="overlay-content">
+      <div id="overlay-title"></div>
+      <div id="overlay-sub"></div>
+      <button id="overlay-btn"></button>
+    </div>
+  </div>
+  <div id="controls">Arrow keys or WASD to move</div>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

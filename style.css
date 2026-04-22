@@ -1,0 +1,99 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Courier New', monospace;
+  color: #fff;
+  overflow: hidden;
+}
+
+#ui {
+  display: flex;
+  gap: 40px;
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #ff0;
+  z-index: 1;
+}
+
+canvas {
+  border: 2px solid #00f;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+#controls {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #555;
+  z-index: 1;
+}
+
+/* ── Overlay ── */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+#overlay.hidden { display: none; }
+
+#overlay-content {
+  text-align: center;
+  padding: 40px 60px;
+  border-radius: 16px;
+  border: 2px solid #ff0;
+  background: #111;
+  animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+#overlay-title {
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+#overlay-sub {
+  font-size: 18px;
+  color: #aaa;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+#overlay-btn {
+  background: #ff0;
+  color: #000;
+  border: none;
+  padding: 12px 36px;
+  font-size: 18px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.1s, background 0.2s;
+}
+#overlay-btn:hover { background: #ffe44d; transform: scale(1.05); }
+
+/* ── Celebration canvas ── */
+#celebrate {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+}
