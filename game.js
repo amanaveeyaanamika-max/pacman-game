@@ -3,6 +3,62 @@ const ctx     = canvas.getContext('2d');
 const scoreEl = document.getElementById('score');
 const livesEl = document.getElementById('lives');
 const levelEl = document.getElementById('level');
+const uiEl    = document.getElementById('ui');
+const controlsEl = document.getElementById('controls');
+
+// ── Level unlock state (session only) ────────────────────────
+// unlockedUpTo = highest level index unlocked (0-based)
+let unlockedUpTo = 0;
+
+// ── Level Menu ────────────────────────────────────────────────
+const levelMenu    = document.getElementById('level-menu');
+const levelGrid    = document.getElementById('level-grid');
+const menuBtn      = document.getElementById('menu-btn');
+const overlayMenuBtn = document.getElementById('overlay-menu-btn');
+
+function buildLevelGrid() {
+  levelGrid.innerHTML = '';
+  LEVELS.forEach((lvl, i) => {
+    const card = document.createElement('div');
+    card.className = 'level-card ' + (i <= unlockedUpTo ? 'unlocked' : 'locked');
+    card.innerHTML = `
+      <div class="card-num">${i + 1}</div>
+      <div class="card-name">${lvl.name}</div>
+      <div class="lock-icon">${i <= unlockedUpTo ? '▶' : '🔒'}</div>
+    `;
+    if (i <= unlockedUpTo) {
+      card.addEventListener('click', () => launchLevel(i));
+    }
+    levelGrid.appendChild(card);
+  });
+}
+
+function showLevelMenu() {
+  buildLevelGrid();
+  gameActive = false;
+  levelMenu.classList.remove('hidden');
+  canvas.classList.add('hidden');
+  uiEl.classList.add('hidden');
+  controlsEl.classList.add('hidden');
+  overlay.classList.add('hidden');
+}
+
+function launchLevel(idx) {
+  levelMenu.classList.add('hidden');
+  canvas.classList.remove('hidden');
+  uiEl.classList.remove('hidden');
+  controlsEl.classList.remove('hidden');
+  score = 0; lives = 3;
+  scoreEl.textContent = 0;
+  renderLives();
+  gameOver = false; allWon = false;
+  currentLevel = idx;
+  startLevel(idx);
+  gameActive = true;
+}
+
+menuBtn.addEventListener('click', () => showLevelMenu());
+overlayMenuBtn.addEventListener('click', () => showLevelMenu());
 
 const CELL = 24, COLS = 19, ROWS = 21;
 canvas.width  = COLS * CELL;
@@ -18,6 +74,7 @@ const SCATTER_TARGETS = [
 let map, score, lives, currentLevel, gameOver, allWon;
 let frightened, frightenTimer, tick, gameStarted;
 let pac, pacDir, pacNextDir, ghosts;
+let gameActive = false;
 
 // ── Overlay helpers ───────────────────────────────────────────
 const overlay    = document.getElementById('overlay');
@@ -102,7 +159,7 @@ function initGame() {
   gameOver = false; allWon = false;
   scoreEl.textContent = 0;
   renderLives();
-  startLevel(0);
+  showLevelMenu();
 }
 
 function startLevel(idx) {
@@ -158,6 +215,11 @@ function handleLevelClear() {
   gameStarted = false;
   const isLast = currentLevel === LEVELS.length - 1;
 
+  // Unlock next level in this session
+  if (!isLast && currentLevel + 1 > unlockedUpTo) {
+    unlockedUpTo = currentLevel + 1;
+  }
+
   // Bonus life (max MAX_LIVES)
   const gotLife = lives < MAX_LIVES;
   if (gotLife) { lives++; renderLives(); }
@@ -172,7 +234,7 @@ function handleLevelClear() {
          ${gotLife ? '❤ +1 Bonus Life awarded!' : ''}`,
         'Play Again',
         '#0f0',
-        () => initGame()
+        () => showLevelMenu()
       );
     });
   } else {
@@ -273,9 +335,9 @@ function update() {
         showOverlay(
           'GAME OVER',
           `Score: <strong style="color:#ff0">${score}</strong><br>You reached Level ${currentLevel + 1}`,
-          'Try Again',
+          'Level Menu',
           '#f44',
-          () => initGame()
+          () => showLevelMenu()
         );
       } else {
         gameStarted = false;
@@ -387,7 +449,10 @@ function draw() {
   }
 }
 
-function loop() { update(); draw(); requestAnimationFrame(loop); }
+function loop() {
+  if (gameActive) { update(); draw(); }
+  requestAnimationFrame(loop);
+}
 
 initGame();
 loop();

@@ -87,7 +87,7 @@ const LEVELS = [
   },
   {
     name: 'Gauntlet',
-    ghostSpeed: 6, frightenTicks: 180, scatterTicks: 70, releaseInterval: 100,
+    ghostSpeed: 8, frightenTicks: 220, scatterTicks: 100, releaseInterval: 130,
     map: [
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
       [1,2,2,2,2,1,2,2,2,1,2,2,2,1,2,2,2,2,1],
@@ -114,7 +114,7 @@ const LEVELS = [
   },
   {
     name: 'Nightmare',
-    ghostSpeed: 5, frightenTicks: 130, scatterTicks: 40, releaseInterval: 70,
+    ghostSpeed: 8, frightenTicks: 130, scatterTicks: 40, releaseInterval: 70,
     map: [
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
       [1,2,2,1,2,2,2,2,2,1,2,2,2,2,2,1,2,2,1],

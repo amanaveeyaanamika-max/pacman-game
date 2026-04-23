@@ -7,20 +7,31 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="ui">
+  <!-- Level Select Menu -->
+  <div id="level-menu">
+    <div id="level-menu-content">
+      <div id="menu-title">PAC-MAN</div>
+      <div id="menu-sub">Select a Level</div>
+      <div id="level-grid"></div>
+    </div>
+  </div>
+
+  <div id="ui" class="hidden">
     <span>Score: <span id="score">0</span></span>
     <span>Level: <span id="level">1</span></span>
     <span>Lives: <span id="lives">❤❤❤</span></span>
+    <button id="menu-btn">☰ Menu</button>
   </div>
-  <canvas id="canvas"></canvas>
+  <canvas id="canvas" class="hidden"></canvas>
   <div id="overlay" class="hidden">
     <div id="overlay-content">
       <div id="overlay-title"></div>
       <div id="overlay-sub"></div>
       <button id="overlay-btn"></button>
+      <button id="overlay-menu-btn">Level Menu</button>
     </div>
   </div>
-  <div id="controls">Arrow keys or WASD to move</div>
+  <div id="controls" class="hidden">Arrow keys or WASD to move</div>
   <script src="levels.js"></script>
   <script src="game.js"></script>
 </body>

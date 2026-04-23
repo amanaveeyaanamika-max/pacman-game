@@ -97,3 +97,118 @@ canvas {
   pointer-events: none;
   z-index: 9;
 }
+
+/* ── Level Menu ── */
+#level-menu {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+#level-menu.hidden { display: none; }
+
+#level-menu-content {
+  text-align: center;
+  padding: 40px 50px;
+  border: 2px solid #ff0;
+  border-radius: 16px;
+  background: #111;
+  animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+
+#menu-title {
+  font-size: 52px;
+  font-weight: bold;
+  color: #ffe000;
+  letter-spacing: 6px;
+  text-shadow: 0 0 20px #ff0;
+  margin-bottom: 6px;
+}
+
+#menu-sub {
+  font-size: 16px;
+  color: #888;
+  margin-bottom: 28px;
+  letter-spacing: 2px;
+}
+
+#level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.level-card {
+  padding: 16px 10px;
+  border-radius: 10px;
+  border: 2px solid #333;
+  background: #1a1a1a;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.level-card.unlocked {
+  border-color: #ff0;
+}
+.level-card.unlocked:hover {
+  background: #2a2a00;
+  transform: scale(1.06);
+}
+.level-card.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.level-card .card-num {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ff0;
+}
+.level-card.locked .card-num {
+  color: #555;
+}
+.level-card .card-name {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+.level-card .lock-icon {
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+/* ── Menu button in UI ── */
+#menu-btn {
+  background: transparent;
+  color: #ff0;
+  border: 1px solid #ff0;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#menu-btn:hover { background: #222200; }
+
+#overlay-menu-btn {
+  display: block;
+  margin: 10px auto 0;
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+#overlay-menu-btn:hover { border-color: #ff0; color: #ff0; }
+
+.hidden { display: none !important; }
