@@ -183,7 +183,7 @@ canvas {
 }
 
 /* ── Menu button in UI ── */
-#menu-btn {
+#menu-btn, #pause-btn {
   background: transparent;
   color: #ff0;
   border: 1px solid #ff0;
@@ -194,7 +194,7 @@ canvas {
   cursor: pointer;
   transition: background 0.2s;
 }
-#menu-btn:hover { background: #222200; }
+#menu-btn:hover, #pause-btn:hover { background: #222200; }
 
 #overlay-menu-btn {
   display: block;

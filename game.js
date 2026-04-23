@@ -48,7 +48,8 @@ function launchLevel(idx) {
   canvas.classList.remove('hidden');
   uiEl.classList.remove('hidden');
   controlsEl.classList.remove('hidden');
-  score = 0; lives = 3;
+  score = 0; lives = 3; paused = false;
+  pauseBtn.textContent = '⏸ Pause';
   scoreEl.textContent = 0;
   renderLives();
   gameOver = false; allWon = false;
@@ -59,6 +60,27 @@ function launchLevel(idx) {
 
 menuBtn.addEventListener('click', () => showLevelMenu());
 overlayMenuBtn.addEventListener('click', () => showLevelMenu());
+
+const pauseBtn = document.getElementById('pause-btn');
+function togglePause() {
+  if (!gameActive || gameOver || allWon) return;
+  paused = !paused;
+  pauseBtn.textContent = paused ? '▶ Resume' : '⏸ Pause';
+  if (paused) {
+    // draw pause overlay on canvas
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ff0';
+    ctx.font = 'bold 32px Courier New';
+    ctx.textAlign = 'center';
+    ctx.fillText('PAUSED', canvas.width/2, canvas.height/2 - 10);
+    ctx.font = '16px Courier New';
+    ctx.fillStyle = '#aaa';
+    ctx.fillText('Press P or Escape to resume', canvas.width/2, canvas.height/2 + 20);
+    ctx.textAlign = 'left';
+  }
+}
+pauseBtn.addEventListener('click', togglePause);
 
 const CELL = 24, COLS = 19, ROWS = 21;
 canvas.width  = COLS * CELL;
@@ -75,6 +97,7 @@ let map, score, lives, currentLevel, gameOver, allWon;
 let frightened, frightenTimer, tick, gameStarted;
 let pac, pacDir, pacNextDir, ghosts;
 let gameActive = false;
+let paused = false;
 
 // ── Overlay helpers ───────────────────────────────────────────
 const overlay    = document.getElementById('overlay');
@@ -189,6 +212,10 @@ function spawnEntities(lvl) {
 
 // ── Input ─────────────────────────────────────────────────────
 document.addEventListener('keydown', e => {
+  if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+    togglePause();
+    return;
+  }
   const map2 = {
     ArrowLeft:{dx:-1,dy:0}, ArrowRight:{dx:1,dy:0},
     ArrowUp:{dx:0,dy:-1},   ArrowDown:{dx:0,dy:1},
@@ -450,7 +477,7 @@ function draw() {
 }
 
 function loop() {
-  if (gameActive) { update(); draw(); }
+  if (gameActive && !paused) { update(); draw(); }
   requestAnimationFrame(loop);
 }
 
